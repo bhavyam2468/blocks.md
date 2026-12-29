@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blocksui"
+version = "0.1.0"
+description = "Charts, circuits and simulations inside plain Markdown, as pages and PDFs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["markdown", "llm", "reports", "pdf", "charts"]
+
+[project.scripts]
+blocksui = "blocksui.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/bhavyam2468/blocksui"
+
+[tool.hatch.build.targets.wheel]
+packages = ["blocksui"]
+artifacts = ["blocksui/assets/**"]

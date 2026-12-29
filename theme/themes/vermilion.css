@@ -1,0 +1,8 @@
+/* Vermilion: the default. Near-black, white, one loud dot. */
+:root {
+  --blocks-ink: light-dark(#17171a, #ededef);
+  --blocks-paper: light-dark(#ffffff, #0f0f11);
+  --blocks-accent: light-dark(#de3500, #ff5a26);
+  --blocks-font: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --blocks-radius: 14px;
+}

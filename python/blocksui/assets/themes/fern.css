@@ -1,0 +1,8 @@
+/* Fern: a field notebook. */
+:root {
+  --blocks-ink: light-dark(#1d2a1f, #e4ebdf);
+  --blocks-paper: light-dark(#fbfaf4, #11170f);
+  --blocks-accent: light-dark(#2f7a3d, #7cc47f);
+  --blocks-font: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --blocks-radius: 18px;
+}

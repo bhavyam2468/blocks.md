@@ -1,0 +1,17 @@
+name: A block for the library
+description: Paste a block that you or a model wrote. Somebody will check it and add it.
+labels: [block]
+body:
+  - type: textarea
+    id: block
+    attributes:
+      label: The block
+      description: From the first --- to the last check. More than one is fine.
+      render: text
+    validations: { required: true }
+  - type: input
+    id: checks
+    attributes:
+      label: Where do the numbers under "checks" come from?
+      placeholder: A textbook, a known case, worked out by hand
+    validations: { required: true }

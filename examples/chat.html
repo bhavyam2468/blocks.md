@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- A whole chat that shows blocks. Open this file in a browser. It talks to any server that speaks OpenAI's language:
+     Ollama, LM Studio and llama.cpp on your own computer, or a service with a key. The key stays in this page. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chat that can draw</title>
+<script src="../dist/blocksui.js"></script>
+<style>
+  body { margin: 0; font: 16px/1.6 var(--blocks-font); background: var(--blocks-paper); color: var(--blocks-ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 190px; display: grid; gap: 28px; }
+  .you { justify-self: end; max-width: 80%; padding: 9px 15px; border-radius: var(--blocks-radius); background: var(--blocks-wash); white-space: pre-wrap; }
+  form { position: fixed; inset: auto 0 0; padding: 14px 20px 20px; background: linear-gradient(transparent, var(--blocks-paper) 26%); }
+  form > * { max-width: 720px; margin: 0 auto; }
+  textarea { display: block; box-sizing: border-box; width: 100%; height: 52px; padding: 13px 16px; border: 1px solid var(--blocks-line); border-radius: var(--blocks-radius); background: var(--blocks-paper); color: inherit; font: inherit; resize: none; outline-color: var(--blocks-accent); }
+  .where { display: flex; gap: 16px; padding: 9px 4px 0; font-size: 13px; }
+  .where input { flex: 1; min-width: 0; border: 0; background: none; color: var(--blocks-soft); font: inherit; outline: 0; }
+</style>
+<main id="log"></main>
+<form id="form">
+  <textarea id="ask" aria-label="Your message" placeholder="Ask for something worth drawing"></textarea>
+  <div class="where"><input id="url" aria-label="Server address" value="http://localhost:11434/v1"><input id="model" aria-label="Model" placeholder="model, such as gemma4"><input id="key" aria-label="Key" type="password" placeholder="key, if it needs one"></div>
+</form>
+<script type="module">
+  const $ = (id) => document.getElementById(id), said = [];
+  const [prompt, library] = await Promise.all([fetch("../prompts/small.md").then((r) => r.text()), fetch("../dist/library.json").then((r) => r.json())]).catch(() => ["", {}]);
+  const see = () => scrollTo({ top: document.body.scrollHeight });
+
+  $("ask").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = $("ask").value.trim();
+    if (!text) return;
+    $("ask").value = "";
+    said.push({ role: "user", content: text });
+    $("log").append(Object.assign(document.createElement("div"), { className: "you", textContent: text }));
+    const place = $("log").appendChild(document.createElement("div")), doc = blocksui.render(place, "", { library });
+    see();
+    let answer = "";
+    try {
+      const res = await fetch(`${$("url").value.replace(/\/$/, "")}/chat/completions`, { method: "POST", headers: { "content-type": "application/json", ...($("key").value && { authorization: `Bearer ${$("key").value}` }) }, body: JSON.stringify({ model: $("model").value, stream: true, messages: [{ role: "system", content: prompt }, ...said] }) });
+      if (!res.ok) throw new Error(`The server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      let rest = "";
+      for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+        const lines = (rest + chunk).split("\n");
+        rest = lines.pop();
+        for (const l of lines) if (l.startsWith("data: {")) answer += JSON.parse(l.slice(6)).choices?.[0]?.delta?.content ?? "";
+        doc.update(answer, { live: true }); // this one line is all there is to it
+        see();
+      }
+    } catch (err) { answer ||= `That didn't work. ${err.message}`; }
+    doc.update(answer);
+    said.push({ role: "assistant", content: answer });
+  });
+</script>

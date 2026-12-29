@@ -1,0 +1,141 @@
+/* A document: what the blocks stand in. Colours and corners come from theme/globals.css. */
+.doc { font: 16px/1.65 var(--blocks-font); color: var(--blocks-ink); overflow-wrap: break-word; display: flow-root; }
+.doc > :first-child { margin-top: 0; }
+.doc > :last-child { margin-bottom: 0; }
+.doc :is(h1, h2, h3, h4, h5, h6) { margin: 1.9em 0 .55em; line-height: 1.22; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; clear: both; break-after: avoid; }
+.doc h1 { font-size: 2.1em; margin-top: 0; letter-spacing: -.024em; }
+.doc h2 { font-size: 1.42em; }
+.doc h3 { font-size: 1.14em; }
+.doc :is(h4, h5, h6) { font-size: 1em; }
+.doc :is(p, ul, ol, blockquote, pre, .table) { margin: 0 0 1.05em; }
+.doc p { text-wrap: pretty; }
+.doc :is(ul, ol) { padding-left: 1.35em; }
+.doc li { margin: .28em 0; }
+.doc li > :is(ul, ol) { margin: .28em 0; }
+.doc li::marker { color: var(--blocks-soft); }
+.doc li.task { list-style: none; position: relative; }
+.doc li.task::before { content: ""; position: absolute; left: -1.25em; top: .42em; width: .72em; height: .72em; border-radius: 50%; border: 1.5px solid var(--blocks-faint); box-sizing: border-box; }
+.doc li.task.done::before { background: var(--blocks-accent); border-color: var(--blocks-accent); }
+.doc a { color: inherit; text-decoration-color: var(--blocks-accent); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.doc blockquote { padding-left: 1.1em; border-left: 2.5px solid var(--blocks-accent); color: var(--blocks-soft); }
+.doc blockquote > :last-child { margin-bottom: 0; }
+.doc code { font: .88em var(--blocks-code); background: var(--blocks-wash); border-radius: calc(var(--blocks-radius) / 3); padding: .12em .36em; }
+.doc pre { padding: 14px 18px; background: var(--blocks-wash); border-radius: var(--blocks-radius); overflow-x: auto; line-height: 1.55; }
+.doc pre code { padding: 0; background: none; font-size: .84em; }
+.doc mark { background: color-mix(in oklab, var(--blocks-accent) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 .15em; }
+.doc hr { border: 0; border-top: 1px solid var(--blocks-line); margin: 2.2em 0; clear: both; }
+.doc img { max-width: 100%; border-radius: var(--blocks-radius); }
+.doc .table { overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums; }
+.doc :is(th, td) { padding: .5em .7em; text-align: left; border-bottom: 1px solid var(--blocks-wash); vertical-align: top; }
+.doc th { color: var(--blocks-soft); font-weight: 500; border-bottom-color: var(--blocks-line); }
+.doc :is(th, td).right { text-align: right; }
+.doc :is(th, td).center { text-align: center; }
+.math { white-space: nowrap; }
+.math :is(sup, sub) { font-size: .72em; line-height: 0; }
+.math.big { display: block; text-align: center; font-size: 1.15em; margin: .4em 0; white-space: normal; }
+
+/* A block. Aside, it stands at the right and the text runs down its left, while there's room for both. */
+.blocks-figure { position: relative; margin: 1.7em 0; clear: both; min-width: 0; break-inside: avoid; }
+.blocks-figure figcaption { margin-top: .7em; font-size: 13px; line-height: 1.45; color: var(--blocks-soft); }
+@container doc (min-width: 620px) { .blocks-figure.aside { float: right; width: 46%; margin: .35em 0 1.2em 2.2em; } }
+.blocks-figure.wrong { font-size: 13px; color: var(--blocks-soft); }
+.blocks-figure.wrong pre { margin-top: .5em; }
+.blocks-new { animation: blocks-in .5s var(--blocks-ease) both; }
+@keyframes blocks-in { from { opacity: 0; filter: blur(7px); } }
+@media (prefers-reduced-motion: reduce) { .blocks-new { animation: none; } }
+
+.stage { display: block; width: 100%; transition: height .32s var(--blocks-ease); overflow: visible; font-family: var(--blocks-font); outline: none; user-select: none; }
+.stage .mk { transition: filter .18s var(--blocks-ease); }
+.stage .mk > * { transition: fill .4s var(--blocks-ease), stroke .4s var(--blocks-ease); }
+/* Pointed at, one thing keeps its ink and the rest steps back. No blur: the edge of a bar is the number. */
+.stage .mk { filter: opacity(1); }
+.stage.aimed .mk:not(.on) { filter: opacity(.35); }
+/* Words come into focus where they stand. */
+.stage .words { animation: block-words .46s var(--blocks-ease) both; }
+@keyframes block-words { from { filter: blur(5px) opacity(0); } }
+.stage:focus-visible { outline: 2px solid var(--blocks-line); outline-offset: 6px; border-radius: 6px; }
+.stage.moves {
+  cursor: grab; overflow: hidden; touch-action: pan-y;
+  mask: linear-gradient(to bottom, transparent, #000 var(--cut-t, 0px), #000 calc(100% - var(--cut-b, 0px)), transparent), linear-gradient(to right, transparent, #000 var(--cut-l, 0px), #000 calc(100% - var(--cut-r, 0px)), transparent);
+  mask-composite: intersect;
+}
+.stage.moves.held { cursor: grabbing; }
+
+/* Much wider than tall, the sliders stand beside the picture. */
+.stage-aside { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 20px; align-items: center; }
+.stage-aside .stage-sliders { margin: 0; }
+/* Sliders, one to a row (blocks/kit/touch.css has how they look and answer). The number comes up with it. */
+.stage-sliders { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.4em; gap: 2px 12px; max-width: 320px; margin-top: 8px; }
+.stage-slider { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; font-size: 13px; }
+.stage-name { font-style: italic; }
+.stage-slider output { color: var(--blocks-soft); font-variant-numeric: tabular-nums; transform-origin: 0 50%; transition: color .2s var(--blocks-ease), scale .34s var(--blocks-give); }
+.stage-slider:has([data-held]) output { color: var(--blocks-ink); scale: 1.12; }
+/* A shape with no ink still catches the pointer. */
+.stage rect { pointer-events: all; }
+
+/* How what you can take hold of answers: thin while it's left alone, thicker when you come near, thicker
+   still in the hand, and springy about it. In the blocks' own roots (blocks.js) and in the sealed frame
+   apps run in (app/mount.mjs), so both feel the same. slide.mjs moves the slider. */
+input[type="range"] {
+  --thin: 4px; --near: 6px; --thick: 11px;
+  appearance: none; display: block; width: 100%; height: 26px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; outline: none;
+  cursor: grab; touch-action: pan-y;
+  scale: calc(1 + var(--pull, 0)) calc(1 - 2 * var(--pull, 0)); transform-origin: var(--from, 0%) 50%;
+  transition: scale .3s var(--blocks-spring, ease-out);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--thin); border-radius: 99px; opacity: .82;
+  background: linear-gradient(to right, var(--blocks-accent) var(--at, 50%), var(--blocks-line) 0);
+  transition: height .34s var(--blocks-give), opacity .2s var(--blocks-ease);
+}
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 0; height: 0; }
+input[type="range"]:is(:hover, :focus-visible)::-webkit-slider-runnable-track { height: var(--near); opacity: 1; }
+input[type="range"][data-held] { cursor: grabbing; transition: none; }
+input[type="range"][data-held]::-webkit-slider-runnable-track { height: var(--thick); opacity: 1; }
+input[type="range"]:disabled { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { input[type="range"]::-webkit-slider-runnable-track { transition: none; } }
+
+/* A template's parts, and what it's set with (mount.mjs). Sliders are the app's own (kit/touch.css, blocks.css). */
+.tpl { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); container: tpl / inline-size; }
+.tpl-row, .tpl-col { display: grid; gap: 16px 32px; grid-template-columns: minmax(0, 1fr); align-items: center; min-width: 0; }
+@container tpl (min-width: 540px) { .tpl-row.two { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+@container tpl (min-width: 300px) { .tpl-row.little { grid-template-columns: 116px minmax(0, 1fr); gap: 22px; } }
+.tpl-part { min-width: 0; }
+.tpl-inputs.stage-sliders { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; max-width: 420px; margin: 0; }
+.tpl-input { min-height: 30px; }
+.tpl-input output { min-width: 3.4em; white-space: nowrap; }
+.tpl-name.maths { font-style: italic; }
+.tpl-input > :is(.tpl-words, .tpl-line, .tpl-flip) { grid-column: 2 / -1; }
+
+/* On or off: the dot at one end of its line or the other. */
+.tpl-flip { justify-self: start; width: 46px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tpl-flip i { position: relative; display: block; height: 4px; border-radius: 9px; background: var(--blocks-line); transition: background-color .24s var(--blocks-ease), height .34s var(--blocks-give); }
+.tpl-flip i::after { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--blocks-soft); translate: 0 -50%; transition: left .34s var(--blocks-give), background-color .24s var(--blocks-ease), scale .34s var(--blocks-give); }
+.tpl-flip:hover i { height: 6px; }
+.tpl-flip:active i::after { scale: 1.3 .85; }
+.tpl-flip[aria-checked="true"] i { background: color-mix(in oklab, var(--blocks-accent) 45%, var(--blocks-line)); }
+.tpl-flip[aria-checked="true"] i::after { left: calc(100% - 12px); background: var(--blocks-accent); }
+
+/* One of a few words: the one that's chosen has the dot. */
+.tpl-words { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: -8px; }
+.tpl-words button { display: flex; align-items: center; height: 28px; padding: 0 8px; border: 0; border-radius: calc(var(--blocks-radius) - 6px); background: none; color: var(--blocks-soft); font: 13px var(--blocks-font); cursor: pointer; transition: color .16s var(--blocks-ease), background-color .16s var(--blocks-ease), scale .2s var(--blocks-ease); }
+.tpl-words button::before { content: ""; width: 0; height: 6px; border-radius: 50%; background: var(--blocks-accent); scale: 0; transition: width .3s var(--blocks-give), margin .3s var(--blocks-give), scale .3s var(--blocks-give); }
+.tpl-words button:hover { color: var(--blocks-ink); background: var(--blocks-wash); }
+.tpl-words button:active { scale: .96; }
+.tpl-words button[aria-checked="true"] { color: var(--blocks-ink); }
+.tpl-words button[aria-checked="true"]::before { width: 6px; margin-right: 6px; scale: 1; }
+
+/* Something to write: only the line. */
+.tpl-line { width: 100%; height: 28px; padding: 0; border: 0; border-bottom: 1px solid var(--blocks-line); border-radius: 0; outline: 0; background: none; color: var(--blocks-ink); font: 13px var(--blocks-font); caret-color: var(--blocks-accent); transition: border-color .16s var(--blocks-ease); }
+.tpl-line:focus { border-color: var(--blocks-ink); }
+.tpl-line.odd { color: var(--blocks-soft); }
+
+.tpl-play { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--blocks-soft); cursor: pointer; transition: color .12s var(--blocks-ease), background-color .12s var(--blocks-ease), scale .2s var(--blocks-ease); }
+.tpl-play svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+.tpl-play:hover { color: var(--blocks-ink); background: var(--blocks-wash); }
+.tpl-play:active { scale: .9; }
+.tpl :is(button, input):focus-visible { outline: 2px solid var(--blocks-line); outline-offset: 2px; }
+.tpl :is(.tpl-line, input[type="range"]):focus-visible { outline: none; }
+@media print { .tpl-inputs { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tpl :is(button, i, i::after) { transition: none; } }

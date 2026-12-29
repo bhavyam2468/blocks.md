@@ -1,0 +1,8 @@
+/* Broadsheet: a newspaper, set in a serif, square corners. */
+:root {
+  --blocks-ink: light-dark(#1a1713, #ece5da);
+  --blocks-paper: light-dark(#fdf9f1, #171410);
+  --blocks-accent: light-dark(#a3182b, #ea6a75);
+  --blocks-font: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --blocks-radius: 2px;
+}

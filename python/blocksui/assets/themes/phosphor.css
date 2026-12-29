@@ -1,0 +1,8 @@
+/* Phosphor: an old terminal left on overnight. */
+:root {
+  --blocks-ink: light-dark(#20261f, #c9f2c7);
+  --blocks-paper: light-dark(#f3f6ee, #070b07);
+  --blocks-accent: light-dark(#b35c00, #ffb000);
+  --blocks-font: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --blocks-radius: 0px;
+}

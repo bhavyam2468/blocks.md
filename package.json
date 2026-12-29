@@ -1,0 +1,62 @@
+{
+  "name": "blocksui",
+  "version": "0.1.0",
+  "description": "Blocks for Markdown: charts, circuits and simulations inside plain Markdown. Any model can write them, any app can show them.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "markdown",
+    "llm",
+    "generative-ui",
+    "charts",
+    "reports",
+    "pdf",
+    "ai",
+    "mermaid",
+    "matplotlib",
+    "interactive"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhavyam2468/blocksui.git"
+  },
+  "bin": {
+    "blocksui": "bin/blocksui.mjs"
+  },
+  "exports": {
+    ".": {
+      "browser": "./dist/blocksui.esm.js",
+      "default": "./src/node.mjs"
+    },
+    "./browser": "./dist/blocksui.esm.js",
+    "./react": "./integrations/react.jsx",
+    "./find": "./src/find.mjs",
+    "./library.json": "./dist/library.json",
+    "./theme/*": "./theme/*",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "elements",
+    "examples/report.md",
+    "integrations",
+    "library",
+    "prompts",
+    "src",
+    "theme"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs && node --test \"tests/*.test.mjs\"",
+    "media": "node scripts/media.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,12 @@
+name: Something draws wrong
+description: A fence that comes out broken, ugly or not at all
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes: { label: The Markdown, description: The smallest piece that shows it, render: markdown }
+    validations: { required: true }
+  - type: textarea
+    id: seen
+    attributes: { label: What you saw and what you expected, description: A screenshot says a lot }
+    validations: { required: true }

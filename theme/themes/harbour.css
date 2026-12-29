@@ -1,0 +1,8 @@
+/* Harbour: cold water, warm lamp off. */
+:root {
+  --blocks-ink: light-dark(#12222e, #dfeaf0);
+  --blocks-paper: light-dark(#f7fafb, #0b151c);
+  --blocks-accent: light-dark(#0b6e99, #4fb8e0);
+  --blocks-font: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --blocks-radius: 8px;
+}
