@@ -97,7 +97,7 @@ Tell the model what it can do with [prompts/small.md](prompts/small.md) if it's 
 <br>
 
 ```bash
-pip install "git+https://github.com/bhavyam2468/blocks.md#subdirectory=python"
+pip install blocks-md
 ```
 
 ```python
