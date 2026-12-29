@@ -21,8 +21,6 @@ That's one file and it needs nothing but Python. With Node there's `npx blocks-m
 
 ## Press something
 
-GitHub doesn't run scripts in a README. This half adder works anyway.
-
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="media/play/half-adder-10-dark.svg"><img alt="A half adder with A on and B off: the sum is 1 and the carry 0" src="media/play/half-adder-10-light.svg"></picture>
