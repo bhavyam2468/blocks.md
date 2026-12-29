@@ -1,10 +1,10 @@
 ---
-name: blocksui
+name: blocks-md
 description: Makes good-looking reports, explainers and answers with charts, circuits, diagrams, molecules and simulations the reader can change, as a web page or a light or dark PDF. Use it when somebody asks for a report, a write-up, a PDF, a chart, a diagram, an interactive explanation, or wants something shown rather than described.
 license: MIT
 ---
 
-# Reports and pictures with BlocksUI
+# Reports and pictures with blocks.md
 
 You write one Markdown file. Pictures are code fences in languages you know: matplotlib, Mermaid, TikZ, Desmos, Verilog. One command turns the file into a page or a PDF.
 
@@ -17,19 +17,19 @@ You write one Markdown file. Pictures are code fences in languages you know: mat
 5. **Make it:**
 
    ```bash
-   python scripts/blocksui.pyz report.md -o report.pdf
+   python scripts/blocks-md.pyz report.md -o report.pdf
    ```
 
-   Add `--dark` for a dark one or `--both` for two. `-o report.html` makes a page the reader can use, with everything in one file. `--theme` takes vermilion, harbour, fern, broadsheet, phosphor or a CSS file. With Node, `npx --allow-git=all github:bhavyam2468/blocksui` does the same.
+   Add `--dark` for a dark one or `--both` for two. `-o report.html` makes a page the reader can use, with everything in one file. `--theme` takes vermilion, harbour, fern, broadsheet, phosphor or a CSS file. With Node, `npx blocks-md` does the same.
 6. **Look at it.** Open the result, or make a picture with `-o look.png`. A block that didn't work says why, right where it stands. Put that right and make it again.
-7. **Check the words:** `python scripts/blocksui.pyz report.md --prose`. Go through what it finds. It's a list of habits, so use judgement, and don't twist a good sentence to please it.
+7. **Check the words:** `python scripts/blocks-md.pyz report.md --prose`. Go through what it finds. It's a list of habits, so use judgement, and don't twist a good sentence to please it.
 8. Hand over the file and say in a sentence or two what's in it.
 
 A PDF needs Chrome, Edge, Brave or Chromium on the computer. Without one, make the page.
 
 ## In a chat app
 
-If the app shows BlocksUI by itself, write the fences straight into your answer. No file and no command.
+If the app shows blocks.md by itself, write the fences straight into your answer. No file and no command.
 
 ## New blocks
 

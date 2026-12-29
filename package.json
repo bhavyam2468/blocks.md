@@ -1,5 +1,5 @@
 {
-  "name": "blocksui",
+  "name": "blocks-md",
   "version": "0.1.0",
   "description": "Blocks for Markdown: charts, circuits and simulations inside plain Markdown. Any model can write them, any app can show them.",
   "type": "module",
@@ -18,17 +18,17 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bhavyam2468/blocksui.git"
+    "url": "git+https://github.com/bhavyam2468/blocks.md.git"
   },
   "bin": {
-    "blocksui": "bin/blocksui.mjs"
+    "blocks-md": "bin/blocks-md.mjs"
   },
   "exports": {
     ".": {
-      "browser": "./dist/blocksui.esm.js",
+      "browser": "./dist/blocks-md.esm.js",
       "default": "./src/node.mjs"
     },
-    "./browser": "./dist/blocksui.esm.js",
+    "./browser": "./dist/blocks-md.esm.js",
     "./react": "./integrations/react.jsx",
     "./find": "./src/find.mjs",
     "./library.json": "./dist/library.json",

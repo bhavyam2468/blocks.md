@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <style>{{fonts}}</style>
-<style id="blocksui-theme">{{globals}}</style>
+<style id="blocks-md-theme">{{globals}}</style>
 <style>
 html { background: var(--blocks-paper); color: var(--blocks-ink); }
 body { margin: 0; }
@@ -31,7 +31,7 @@ html[data-paper="A4"] { --sheet: 210mm; } html[data-paper="Letter"] { --sheet: 2
 <script>{{script}}</script>
 <script>
 const { markdown, library, data, still, theme } = JSON.parse(document.getElementById("source").textContent);
-blocksui.render(document.getElementById("doc"), markdown, { library, data, still, theme }).ready().then(() => { document.documentElement.dataset.ready = "yes"; });
+blocksmd.render(document.getElementById("doc"), markdown, { library, data, still, theme }).ready().then(() => { document.documentElement.dataset.ready = "yes"; });
 </script>
 </body>
 </html>

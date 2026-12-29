@@ -11,7 +11,7 @@ import { blockOf, browser, css, elements, film, library, lint, open, page, pdf, 
 import { addresses, at } from "../src/read.mjs";
 import { colours, mix } from "../src/theme.mjs";
 
-const root = path.join(import.meta.dirname, ".."), all = library(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "blocksui-test-"));
+const root = path.join(import.meta.dirname, ".."), all = library(), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "blocks-md-test-"));
 const has = (() => { try { return browser(); } catch { return null; } })();
 const example = fs.readFileSync(path.join(root, "examples/report.md"), "utf8");
 const fences = (t) => pieces(t, { library: all }).filter((p) => p.block);
@@ -86,7 +86,7 @@ describe("for models", () => {
   });
   it("answers as an MCP server", () => {
     const ask = [{ id: 1, method: "initialize", params: {} }, { method: "notifications/initialized" }, { id: 2, method: "tools/list" }, { id: 3, method: "tools/call", params: { name: "find_blocks", arguments: { about: "projectile" } } }, { id: 4, method: "tools/call", params: { name: "nope" } }].map((m) => JSON.stringify({ jsonrpc: "2.0", ...m })).join("\n");
-    const said = execFileSync("node", [path.join(root, "bin/blocksui.mjs"), "mcp"], { input: ask, encoding: "utf8" }).trim().split("\n").map((l) => JSON.parse(l));
+    const said = execFileSync("node", [path.join(root, "bin/blocks-md.mjs"), "mcp"], { input: ask, encoding: "utf8" }).trim().split("\n").map((l) => JSON.parse(l));
     assert.deepEqual(said.map((m) => m.id), [1, 2, 3, 4]);
     assert.match(said[2].result.content[0].text, /projectile-range/);
     assert.equal(said[3].result.isError, true);
@@ -97,10 +97,10 @@ describe("files", () => {
   it("a page has all it needs in it", () => { const html = page(`${example}\n\n</script><script>bad()`, { look: "dark" }); const own = html.replace(/<script\b[^>]*>[^]*?<\/script>/g, ""); assert.ok(!/<link|\{\{\w+\}\}|bad\(\)/.test(own) && !/<script[^>]*src=/.test(html)); assert.ok(html.includes("compound-interest-growth")); });
   it("a PDF is made, light and dark, by Node", { skip: !has }, async () => { await Promise.all(["light", "dark"].map((look) => pdf(example, path.join(tmp, `${look}.pdf`), { look }))); for (const l of ["light", "dark"]) assert.equal(fs.readFileSync(path.join(tmp, `${l}.pdf`)).subarray(0, 5).toString(), "%PDF-"); });
   it("the one-file Python version makes the same, and checks blocks", { skip: !has || spawnSync("python3", ["--version"]).status !== 0 }, () => {
-    const py = (...a) => execFileSync("python3", [path.join(root, "dist/blocksui.pyz"), ...a], { cwd: tmp, encoding: "utf8" });
+    const py = (...a) => execFileSync("python3", [path.join(root, "dist/blocks-md.pyz"), ...a], { cwd: tmp, encoding: "utf8" });
     py(path.join(root, "examples/report.md"), "-o", "p.pdf", "--theme", "harbour");
     assert.ok(fs.statSync(path.join(tmp, "p.pdf")).size > 20_000);
     assert.match(py(path.join(root, "library/electronics/half-adder-nand.md"), "--lint"), /fine\s+half-adder-nand/);
   });
-  it("the README and the documents keep to their own writing rules", () => { for (const f of ["README.md", "PROTOCOL.md", "CONTRIBUTING.md", "IDEAS.md", "python/README.md", "skill/blocksui/SKILL.md", "skill/blocksui/references/design.md"]) assert.deepEqual(prose(fs.readFileSync(path.join(root, f), "utf8")).found.map((x) => `${f}:${x.line} ${x.what}: ${x.text}`), []); });
+  it("the README and the documents keep to their own writing rules", () => { for (const f of ["README.md", "PROTOCOL.md", "CONTRIBUTING.md", "IDEAS.md", "python/README.md", "skill/blocks-md/SKILL.md", "skill/blocks-md/references/design.md"]) assert.deepEqual(prose(fs.readFileSync(path.join(root, f), "utf8")).found.map((x) => `${f}:${x.line} ${x.what}: ${x.text}`), []); });
 });

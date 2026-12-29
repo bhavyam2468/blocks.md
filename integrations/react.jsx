@@ -1,6 +1,6 @@
 // <Blocks>{answer}</Blocks>, for React 18 and up. While the answer is still coming, say `live`.
 import { useEffect, useRef } from "react";
-import { render } from "blocksui/browser";
+import { render } from "blocks-md/browser";
 
 export function Blocks({ children, live = false, theme = "auto", library, data = false, onSet, ...rest }) {
   const host = useRef(null), doc = useRef(null), heard = useRef(onSet), text = [children].flat().join("");

@@ -1,4 +1,4 @@
-// blocksui from Node: the same as the command, for your own scripts.
+// blocks.md from Node: the same as the command, for your own scripts.
 //
 //   page(markdown, { theme, look, library, data, still, paper }) -> one HTML file with everything in it
 //     look     "light", "dark" or "auto"
@@ -39,7 +39,7 @@ const sheetOf = (p) => PAPERS.find((x) => x.toLowerCase() === String(p).toLowerC
 const inScript = (t) => t.replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "<\\!--");
 export function page(markdown, { theme, look = "auto", library: own = library(), data = false, still = false, paper = "A4", print = false } = {}) {
   const used = Object.fromEntries(wanted(markdown).filter((id) => own[id]).map((id) => [id, own[id]]));
-  const fill = { theme: look, title: titleOf(markdown).replace(/[&<>]/g, ""), fonts: read("dist/fonts.css"), sheet: print ? ` data-paper="${sheetOf(paper)}"` : "", globals: css(theme), paper: sheetOf(paper), script: inScript(read("dist/blocksui.js")), source: JSON.stringify({ markdown, library: used, data, still, theme: look }).replace(/</g, "\\u003c") };
+  const fill = { theme: look, title: titleOf(markdown).replace(/[&<>]/g, ""), fonts: read("dist/fonts.css"), sheet: print ? ` data-paper="${sheetOf(paper)}"` : "", globals: css(theme), paper: sheetOf(paper), script: inScript(read("dist/blocks-md.js")), source: JSON.stringify({ markdown, library: used, data, still, theme: look }).replace(/</g, "\\u003c") };
   return read("src/page.html").replace(/\{\{(\w+)\}\}/g, (all, k) => fill[k] ?? all);
 }
 
@@ -49,16 +49,16 @@ const PLACES = {
   win32: ["ProgramFiles", "ProgramFiles(x86)", "LocalAppData"].flatMap((v) => ["Google\\Chrome\\Application\\chrome.exe", "Microsoft\\Edge\\Application\\msedge.exe", "BraveSoftware\\Brave-Browser\\Application\\brave.exe"].map((p) => path.join(process.env[v] ?? "", p))),
 };
 export function browser() {
-  if (process.env.BLOCKSUI_BROWSER) return process.env.BLOCKSUI_BROWSER;
+  if (process.env.BLOCKSMD_BROWSER) return process.env.BLOCKSMD_BROWSER;
   for (const p of PLACES[process.platform] ?? PLACES.linux) {
     if (path.isAbsolute(p)) { if (fs.existsSync(p)) return p; continue; }
     for (const dir of (process.env.PATH ?? "").split(path.delimiter)) if (fs.existsSync(path.join(dir, p))) return path.join(dir, p);
   }
-  throw new Error("A PDF is printed by a browser, and none was found. Install Chrome, Edge or Chromium, or say where it is in BLOCKSUI_BROWSER. An HTML file needs none: blocksui report.md -o report.html");
+  throw new Error("A PDF is printed by a browser, and none was found. Install Chrome, Edge or Chromium, or say where it is in BLOCKSMD_BROWSER. An HTML file needs none: blocks-md report.md -o report.html");
 }
 /** Has the browser open `html` out of sight. `args(url)`: what it's to do there. */
 async function headless(html, args) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blocksui-")), file = path.join(dir, "page.html");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blocks-md-")), file = path.join(dir, "page.html");
   fs.writeFileSync(file, html);
   try {
     await new Promise((done, fail) => {

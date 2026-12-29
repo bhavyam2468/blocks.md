@@ -8,4 +8,4 @@ v=40
 ```
 ~~~
 
-`npx --allow-git=all github:bhavyam2468/blocksui list` names them all, and `npx --allow-git=all github:bhavyam2468/blocksui show projectile-range` opens one. How to add yours is in [CONTRIBUTING.md](../CONTRIBUTING.md).
+`npx blocks-md list` names them all, and `npx blocks-md show projectile-range` opens one. How to add yours is in [CONTRIBUTING.md](../CONTRIBUTING.md).

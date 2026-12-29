@@ -1,4 +1,4 @@
-# Adding to BlocksUI
+# Adding to blocks.md
 
 There are four doors in. The first needs no code and no setup.
 
@@ -8,10 +8,10 @@ There are four doors in. The first needs no code and no setup.
 2. Save the answer as `answer.md` and check it:
 
    ```bash
-   npx --allow-git=all github:bhavyam2468/blocksui lint answer.md
+   npx blocks-md lint answer.md
    ```
 
-   Without Node, `python blocksui.pyz answer.md --lint` does the same.
+   Without Node, `python blocks-md.pyz answer.md --lint` does the same.
 3. If something isn't right, the reasons are written so that you can paste them straight back to the model.
 4. Put each block in `library/<subject>/<id>.md` and open a pull request. No command line at hand? Paste it into a [new issue](../../issues/new?template=block.yml) and somebody will do the rest.
 
@@ -24,7 +24,7 @@ Work out the checks by hand or take them from a textbook. A check copied from th
 Five lines of CSS in `theme/themes/<name>.css`. Copy one that's there. Try it in light and dark:
 
 ```bash
-npx --allow-git=all github:bhavyam2468/blocksui examples/report.md --theme theme/themes/yours.css
+npx blocks-md examples/report.md --theme theme/themes/yours.css
 ```
 
 Text needs a contrast of 4.5 to 1 against the paper, in both.
@@ -34,7 +34,7 @@ Text needs a contrast of 4.5 to 1 against the paper, in both.
 An element is a folder with one file that says two things: how to read the code, and which shapes it makes. [elements/dial/kind.mjs](elements/dial/kind.mjs) is a complete one in about 60 lines.
 
 ```js
-import { register } from "blocksui/browser";
+import { register } from "blocks-md/browser";
 
 register({
   name: "dots",
@@ -72,8 +72,8 @@ A few rules keep them all one family:
 ## 4. The code itself
 
 ```bash
-git clone https://github.com/bhavyam2468/blocksui
-cd blocksui
+git clone https://github.com/bhavyam2468/blocks.md
+cd blocks.md
 npm install
 npm test
 ```

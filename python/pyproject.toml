@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "blocksui"
+name = "blocks-md"
 version = "0.1.0"
 description = "Charts, circuits and simulations inside plain Markdown, as pages and PDFs."
 readme = "README.md"
@@ -12,11 +12,11 @@ license = "MIT"
 keywords = ["markdown", "llm", "reports", "pdf", "charts"]
 
 [project.scripts]
-blocksui = "blocksui.__main__:main"
+blocks-md = "blocksmd.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/bhavyam2468/blocksui"
+Homepage = "https://github.com/bhavyam2468/blocks.md"
 
 [tool.hatch.build.targets.wheel]
-packages = ["blocksui"]
-artifacts = ["blocksui/assets/**"]
+packages = ["blocksmd"]
+artifacts = ["blocksmd/assets/**"]

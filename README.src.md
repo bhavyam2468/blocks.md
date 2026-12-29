@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>BlocksUI</h1>
+<h1>blocks.md</h1>
 
 **Blocks for Markdown. Write three backticks, get a picture that works.**
 
@@ -8,16 +8,16 @@
 
 </div>
 
-Every chat app and every Markdown file already has code fences. BlocksUI gives them one more trick: write `python chart` behind the backticks and there's a chart. Write `live projectile-range` and there's a thing you can play with.
+Every chat app and every Markdown file already has code fences. blocks.md gives them one more trick: write `python chart` behind the backticks and there's a chart. Write `live projectile-range` and there's a thing you can play with.
 
 The text on the left is all a model has to write. It's Markdown before, and it's still Markdown after.
 
 ```bash
-curl -LO https://github.com/bhavyam2468/blocksui/raw/main/dist/blocksui.pyz
-python3 blocksui.pyz report.md -o report.pdf --dark
+curl -LO https://github.com/bhavyam2468/blocks.md/raw/main/dist/blocks-md.pyz
+python3 blocks-md.pyz report.md -o report.pdf --dark
 ```
 
-That's one file and it needs nothing but Python. With Node there's `npx`; it asks for `--allow-git=all` because BlocksUI comes straight from GitHub and isn't on npm yet.
+That's one file and it needs nothing but Python. With Node there's `npx blocks-md`.
 
 ## Press something
 
@@ -41,12 +41,12 @@ In a page of your own it answers under your finger, and so does its truth table:
 
 You need Python, which Macs and most Linux computers have (on Windows, get it from the Microsoft Store), and Chrome or Edge.
 
-1. Download [blocksui.pyz](https://github.com/bhavyam2468/blocksui/raw/main/dist/blocksui.pyz). It's a single file and there's nothing to install.
+1. Download [blocks-md.pyz](https://github.com/bhavyam2468/blocks.md/raw/main/dist/blocks-md.pyz). It's a single file and there's nothing to install.
 2. Ask any AI chat for a report, and paste [this text](prompts/full.md) in front of your question. Save the answer as `report.md` beside the file you downloaded.
 3. Open a terminal in that folder. On Windows, type `cmd` in the folder's address bar. On a Mac, right-click the folder and pick "New Terminal at Folder". Then type:
 
    ```bash
-   python3 blocksui.pyz report.md -o report.pdf
+   python3 blocks-md.pyz report.md -o report.pdf
    ```
 
    On Windows it's `python` instead of `python3`.
@@ -59,14 +59,14 @@ That's your PDF. Put `--dark` behind it for a dark one. End it in `.html` instea
 <summary><b>I use an AI that has skills,</b> such as Claude.</summary>
 <br>
 
-Copy the folder [skill/blocksui](skill/blocksui) to where your skills are. For Claude Code that's `~/.claude/skills/`. Then ask for a report.
+Copy the folder [skill/blocks-md](skill/blocks-md) to where your skills are. For Claude Code that's `~/.claude/skills/`. Then ask for a report.
 
-The skill brings the renderer along, so nothing else is needed. It also teaches the model [how to write](skill/blocksui/references/writing.md) so that it doesn't sound like one, and [which picture to pick](skill/blocksui/references/design.md) for which point.
+The skill brings the renderer along, so nothing else is needed. It also teaches the model [how to write](skill/blocks-md/references/writing.md) so that it doesn't sound like one, and [which picture to pick](skill/blocks-md/references/design.md) for which point.
 
 Apps that speak MCP take this instead:
 
 ```json
-{ "mcpServers": { "blocksui": { "command": "npx", "args": ["-y", "--allow-git=all", "github:bhavyam2468/blocksui", "mcp"] } } }
+{ "mcpServers": { "blocks-md": { "command": "npx", "args": ["-y", "blocks-md", "mcp"] } } }
 ```
 
 </details>
@@ -78,9 +78,9 @@ Apps that speak MCP take this instead:
 One script and one line for each piece of the answer:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/bhavyam2468/blocksui/dist/blocksui.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/bhavyam2468/blocks.md/dist/blocks-md.js"></script>
 <script>
-  const doc = blocksui.render(element, "", { library: "https://cdn.jsdelivr.net/gh/bhavyam2468/blocksui/dist/library.json" });
+  const doc = blocksmd.render(element, "", { library: "https://cdn.jsdelivr.net/gh/bhavyam2468/blocks.md/dist/library.json" });
   // every time more has come in:
   doc.update(answerSoFar, { live: true });
 </script>
@@ -88,7 +88,7 @@ One script and one line for each piece of the answer:
 
 Charts build up while the model is still typing them. It's a web component too, `<blocks-ui>`, and there's a [React wrapper](integrations/react.jsx). [examples/chat.html](examples/chat.html) is a whole chat in one short file that talks to Ollama or any server like it.
 
-Tell the model what it can do with [prompts/small.md](prompts/small.md) if it's one that runs on a laptop, or [prompts/full.md](prompts/full.md) if it has room. With `offered(question, library)` from `blocksui/find` you add only the finished blocks that fit the question.
+Tell the model what it can do with [prompts/small.md](prompts/small.md) if it's one that runs on a laptop, or [prompts/full.md](prompts/full.md) if it has room. With `offered(question, library)` from `blocks-md/find` you add only the finished blocks that fit the question.
 
 </details>
 
@@ -97,13 +97,13 @@ Tell the model what it can do with [prompts/small.md](prompts/small.md) if it's 
 <br>
 
 ```bash
-pip install "git+https://github.com/bhavyam2468/blocksui#subdirectory=python"
+pip install "git+https://github.com/bhavyam2468/blocks.md#subdirectory=python"
 ```
 
 ```python
-import blocksui
+import blocksmd
 
-blocksui.save(markdown, "report.pdf", look="dark", theme="harbour")
+blocksmd.save(markdown, "report.pdf", look="dark", theme="harbour")
 ```
 
 It has no dependencies. The PDF is printed by the Chrome, Edge, Brave or Chromium you already have.
@@ -184,7 +184,7 @@ The Python runs in a small interpreter of our own. It can't open a file, reach t
 That's [this file](examples/report.md), and one command:
 
 ```bash
-npx --allow-git=all github:bhavyam2468/blocksui examples/report.md -o report.pdf --both
+npx blocks-md examples/report.md -o report.pdf --both
 ```
 
 ## Five lines to make it yours
@@ -208,7 +208,7 @@ Everything else is worked out from these in [theme/globals.css](theme/globals.cs
 A wrong diagram is worse than none, and models draw wrong ones with great confidence. So every block in the library brings a few answers that were worked out somewhere else, and the checker holds it to them:
 
 ```
-$ npx --allow-git=all github:bhavyam2468/blocksui lint answer.md
+$ npx blocks-md lint answer.md
 not right  my-half-adder
     Line 27: In the table, A=1, B=1 says Sum is 1, but it comes out as 0.
     Line 41: With A=1, B=1, Sum is 0, not 1. Either the check or the sums are wrong.
@@ -216,13 +216,13 @@ not right  my-half-adder
 
 That one had a wrong row and a wrong check, on purpose. The checker also moves every slider to both ends, at three widths, and says when two labels stand on each other. What it says is written for the model, so you can paste it back.
 
-There's a second checker, for words. `npx --allow-git=all github:bhavyam2468/blocksui prose report.md` finds the habits that make a text sound generated. This README has to pass it, or the tests fail.
+There's a second checker, for words. `npx blocks-md prose report.md` finds the habits that make a text sound generated. This README has to pass it, or the tests fail.
 
 ## Next to the others
 
 These are good projects with other goals. I read their documentation in December 2026; tell me if something here has changed.
 
-| | BlocksUI | [OpenUI](https://github.com/thesysdev/openui) | [C1](https://docs.thesys.dev/) | [json-render](https://github.com/vercel-labs/json-render) |
+| | blocks.md | [OpenUI](https://github.com/thesysdev/openui) | [C1](https://docs.thesys.dev/) | [json-render](https://github.com/vercel-labs/json-render) |
 |---|---|---|---|---|
 | What the model writes | Markdown and languages it knows | OpenUI Lang | what the C1 API gives back | JSON, checked against your catalog |
 | Set up before the first picture | a script tag or one command | a component library and a renderer | an account and a React SDK | a catalog and a registry |
@@ -244,7 +244,7 @@ An e-paper frame with tomorrow's weather. A widget on a phone. A Discord bot tha
 This one runs today:
 
 ```bash
-npx --allow-git=all github:bhavyam2468/blocksui svg city-weather-card city=Tokyo --live -o weather.svg
+npx blocks-md svg city-weather-card city=Tokyo --live -o weather.svg
 ```
 
 ## Open places

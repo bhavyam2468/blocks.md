@@ -1,6 +1,6 @@
-// blocksui in a page. Give it Markdown, whole or while it's still being written, and it draws it.
+// blocks.md in a page. Give it Markdown, whole or while it's still being written, and it draws it.
 //
-//   const doc = blocksui.render(element, markdown, options)
+//   const doc = blocksmd.render(element, markdown, options)
 //     theme      "light", "dark" or "auto" (what the computer is set to)
 //     library    { id: text } or the address of dist/library.json; blocks can then be asked for by name
 //     data       live data: false, true, ["api.open-meteo.com"] or (url) => boolean. False if you don't say
@@ -26,8 +26,8 @@ let sheet = null;
 const dressed = () => (sheet ??= (() => { const s = new CSSStyleSheet(); s.replaceSync(style); return s; })());
 /** The theme's own values, unless the page has brought a globals.css of its own. */
 function themed() {
-  if (document.getElementById("blocksui-theme") || getComputedStyle(document.documentElement).getPropertyValue("--blocks-ink")) return;
-  document.head.prepend(Object.assign(document.createElement("style"), { id: "blocksui-theme", textContent: globals }));
+  if (document.getElementById("blocks-md-theme") || getComputedStyle(document.documentElement).getPropertyValue("--blocks-ink")) return;
+  document.head.prepend(Object.assign(document.createElement("style"), { id: "blocks-md-theme", textContent: globals }));
 }
 const shelves = new Map();
 async function shelf(library) {
@@ -72,7 +72,7 @@ function shown({ still, data, onset }) {
 export function render(host, markdown = "", options = {}) {
   themed();
   const { theme = "auto", still = false, data = false, onset } = options;
-  host.classList.add("blocksui");
+  host.classList.add("blocks-md");
   if (theme === "auto") delete host.dataset.theme; else host.dataset.theme = theme;
   const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   root.adoptedStyleSheets = [dressed()];

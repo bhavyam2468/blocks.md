@@ -1,4 +1,4 @@
-# Showing things with BlocksUI
+# Showing things with blocks.md
 
 You can put things to look at and to use into your Markdown: charts, graphs, circuits, figures, molecules, flowcharts and small simulations. Each is an ordinary code fence. The reader sees the picture, never the code.
 

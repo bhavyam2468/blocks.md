@@ -1,4 +1,4 @@
-// Every moving picture in the README, drawn by blocksui itself. No screen recording, no GIF: plain SVG, light and dark.
+// Every moving picture in the README, drawn by blocks.md itself. No screen recording, no GIF: plain SVG, light and dark.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

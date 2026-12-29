@@ -1,11 +1,11 @@
 """Markdown with live blocks in it, as a page or a PDF. Nothing to install besides this.
 
-    import blocksui
-    blocksui.html(markdown)                       the page, as text
-    blocksui.save(markdown, "report.pdf")         or report.html; look="dark", theme="fern"
-    blocksui.lint(text)                           what's wrong with the blocks somebody wrote
-    blocksui.prompt()                             what to tell a model so that it can write them
-    blocksui.library()                            the finished blocks, {id: text}
+    import blocksmd
+    blocksmd.html(markdown)                       the page, as text
+    blocksmd.save(markdown, "report.pdf")         or report.html; look="dark", theme="fern"
+    blocksmd.lint(text)                           what's wrong with the blocks somebody wrote
+    blocksmd.prompt()                             what to tell a model so that it can write them
+    blocksmd.library()                            the finished blocks, {id: text}
 
 A page needs nothing else. A PDF is printed by whichever of Chrome, Edge, Brave or Chromium is on the computer.
 """
@@ -65,14 +65,14 @@ def html(markdown: str, *, look: str = "auto", theme: str | None = None, live: b
     source = {"markdown": markdown, "library": {i: shelf[i] for i in asked if i in shelf}, "data": live, "still": still, "theme": look}
     fill = {
         "theme": look, "paper": sheet, "sheet": f' data-paper="{sheet}"' if _print else "", "title": _html.escape(title[1] if title else "Report"), "fonts": _asset("fonts.css"), "globals": _css(theme),
-        "script": re.sub(r"</(script)", r"<\\/\1", _asset("blocksui.js"), flags=re.I).replace("<!--", "<\\!--"),
+        "script": re.sub(r"</(script)", r"<\\/\1", _asset("blocks-md.js"), flags=re.I).replace("<!--", "<\\!--"),
         "source": json.dumps(source).replace("<", "\\u003c"),
     }
     return re.sub(r"\{\{(\w+)\}\}", lambda m: fill.get(m[1], m[0]), _asset("page.html"))
 
 
 def _browser() -> str:
-    own = os.environ.get("BLOCKSUI_BROWSER")
+    own = os.environ.get("BLOCKSMD_BROWSER")
     if own:
         return own
     if sys.platform == "darwin":
@@ -85,11 +85,11 @@ def _browser() -> str:
         found = p if os.path.isabs(p) and os.path.exists(p) else shutil.which(p)
         if found:
             return found
-    raise RuntimeError("A PDF is printed by a browser, and none was found. Install Chrome, Edge or Chromium, or say where it is in BLOCKSUI_BROWSER. A page needs none: save it as .html.")
+    raise RuntimeError("A PDF is printed by a browser, and none was found. Install Chrome, Edge or Chromium, or say where it is in BLOCKSMD_BROWSER. A page needs none: save it as .html.")
 
 
 def _headless(page: str, *args: str) -> str:
-    with tempfile.TemporaryDirectory(prefix="blocksui-", ignore_cleanup_errors=True) as folder:
+    with tempfile.TemporaryDirectory(prefix="blocks-md-", ignore_cleanup_errors=True) as folder:
         file = Path(folder, "page.html")
         file.write_text(page, encoding="utf-8")
         done = subprocess.run([_browser(), "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", f"--user-data-dir={folder}/profile", "--virtual-time-budget=12000", *args, file.as_uri()], capture_output=True, text=True, encoding="utf-8", timeout=60)
@@ -115,7 +115,7 @@ def save(markdown: str, file: str | os.PathLike, **options) -> Path:
 
 
 def _asked(call: str, text: str):
-    page = f'<!doctype html><meta charset="utf-8"><body><pre id="said"></pre><script>{re.sub(r"</(script)", r"<\\/\1", _asset("blocksui.js"), flags=re.I).replace("<!--", "<\\!--")}</script><script>const text = {json.dumps(text).replace("<", "\\u003c")}; document.getElementById("said").textContent = "SAID" + JSON.stringify({call}) + "DIAS";</script>'
+    page = f'<!doctype html><meta charset="utf-8"><body><pre id="said"></pre><script>{re.sub(r"</(script)", r"<\\/\1", _asset("blocks-md.js"), flags=re.I).replace("<!--", "<\\!--")}</script><script>const text = {json.dumps(text).replace("<", "\\u003c")}; document.getElementById("said").textContent = "SAID" + JSON.stringify({call}) + "DIAS";</script>'
     said = re.search(r"SAID(.*?)DIAS</pre>", _headless(page, "--dump-dom"), re.S)
     if not said:
         raise RuntimeError("The browser gave no answer.")
@@ -124,9 +124,9 @@ def _asked(call: str, text: str):
 
 def lint(text: str) -> list[dict]:
     """Every template in the text, whatever is said around them: [{"id", "title", "wrong": [...]}]"""
-    return _asked("blocksui.split(text).map((t) => { const { id, title, wrong } = blocksui.lint(t); return { id, title, wrong }; })", text)
+    return _asked("blocksmd.split(text).map((t) => { const { id, title, wrong } = blocksmd.lint(t); return { id, title, wrong }; })", text)
 
 
 def prose(text: str) -> dict:
     """What sounds like a machine wrote it: {"score", "found": [{"line", "what", "say", "text"}]}"""
-    return _asked("blocksui.prose(text)", text)
+    return _asked("blocksmd.prose(text)", text)

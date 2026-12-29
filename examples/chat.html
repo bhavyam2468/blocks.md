@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A chat that can draw</title>
-<script src="../dist/blocksui.js"></script>
+<script src="../dist/blocks-md.js"></script>
 <style>
   body { margin: 0; font: 16px/1.6 var(--blocks-font); background: var(--blocks-paper); color: var(--blocks-ink); }
   main { max-width: 720px; margin: 0 auto; padding: 32px 20px 190px; display: grid; gap: 28px; }
@@ -34,7 +34,7 @@
     $("ask").value = "";
     said.push({ role: "user", content: text });
     $("log").append(Object.assign(document.createElement("div"), { className: "you", textContent: text }));
-    const place = $("log").appendChild(document.createElement("div")), doc = blocksui.render(place, "", { library });
+    const place = $("log").appendChild(document.createElement("div")), doc = blocksmd.render(place, "", { library });
     see();
     let answer = "";
     try {

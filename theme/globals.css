@@ -1,4 +1,4 @@
-/* blocksui: every colour, corner and letter comes from here.
+/* blocks.md: every colour, corner and letter comes from here.
  *
  * Change the five values below and everything follows: charts, circuits, tables, reports, the page around them.
  * light-dark(a, b) is the light value, then the dark one. Themes in theme/themes/ are nothing but these five lines.
@@ -12,7 +12,7 @@
 }
 
 /* From here down it's worked out from those five. You can leave it alone. */
-:root, .blocksui {
+:root, .blocks-md {
   color-scheme: light dark;
   --blocks-soft: color-mix(in oklab, var(--blocks-ink) 62%, var(--blocks-paper));
   --blocks-faint: color-mix(in oklab, var(--blocks-ink) 42%, var(--blocks-paper));
@@ -23,5 +23,5 @@
   --blocks-spring: cubic-bezier(.22, 1, .36, 1);
   --blocks-give: linear(0, .08, .235, .413, .581, .724, .835, .915, .969, 1.002, 1.02, 1.027, 1.027, 1.025, 1.02, 1.015, 1.011, 1.007, 1.004, 1.002, 1.001, 1);
 }
-:root[data-theme="light"], .blocksui[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"], .blocksui[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"], .blocks-md[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"], .blocks-md[data-theme="dark"] { color-scheme: dark; }

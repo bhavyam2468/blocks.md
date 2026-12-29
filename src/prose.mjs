@@ -3,7 +3,7 @@
 //
 //   prose(text) -> { score, found: [{ line, what, say, text }] }     score: how many for every hundred words
 //
-// The lists come from published counts of what models overuse; skill/blocksui/references/writing.md has the sources
+// The lists come from published counts of what models overuse; skill/blocks-md/references/writing.md has the sources
 // and says what to do instead.
 
 const WORDS = "delve|delves|delving|tapestry|testament|pivotal|crucial|intricate|intricacies|underscore|underscores|underscoring|showcase|showcases|showcasing|realm|meticulous|meticulously|commendable|groundbreaking|multifaceted|vibrant|bolster|bolstered|foster|fosters|fostering|garner|garnered|interplay|seamless|seamlessly|robust|leverage|leverages|leveraging|elevate|elevates|empower|empowers|unlock|unlocks|supercharge|game-changing|game-changer|cutting-edge|transformative|holistic|ever-evolving|fast-paced|effortless|effortlessly|streamline|streamlines|comprehensive|enduring|palpable|camaraderie|indelible";

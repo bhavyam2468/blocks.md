@@ -5,20 +5,20 @@ import { fresh } from "../src/data.mjs";
 import { addresses } from "../src/read.mjs";
 import { blockOf, css, library, lint, open, page, pdf, png, prose, split, svg, themes, values } from "../src/node.mjs";
 
-const HELP = `blocksui turns Markdown with live blocks into pages, PDFs and pictures.
+const HELP = `blocks-md turns Markdown with live blocks into pages, PDFs and pictures.
 
-  blocksui report.md                     report.html, one file that works anywhere
-  blocksui report.md -o report.pdf       a PDF (add --dark for a dark one)
-  blocksui report.md -o both.pdf --both  both-light.pdf and both-dark.pdf
-  blocksui list                          the blocks you can ask for by name
-  blocksui show projectile-range v=40    one of them, as a page
-  blocksui svg half-adder-nand A=1 B=1   one of them, as an SVG
-  blocksui themes                        the themes there are
-  blocksui lint answer.md                checks the blocks somebody wrote
-  blocksui prose report.md               finds what sounds like a machine wrote it
-  blocksui prompt [--small|--blocks]     what to tell a model so that it can do all this
-  blocksui init                          an example to change
-  blocksui mcp                           the same, as tools for an AI app
+  blocks-md report.md                     report.html, one file that works anywhere
+  blocks-md report.md -o report.pdf       a PDF (add --dark for a dark one)
+  blocks-md report.md -o both.pdf --both  both-light.pdf and both-dark.pdf
+  blocks-md list                          the blocks you can ask for by name
+  blocks-md show projectile-range v=40    one of them, as a page
+  blocks-md svg half-adder-nand A=1 B=1   one of them, as an SVG
+  blocks-md themes                        the themes there are
+  blocks-md lint answer.md                checks the blocks somebody wrote
+  blocks-md prose report.md               finds what sounds like a machine wrote it
+  blocks-md prompt [--small|--blocks]     what to tell a model so that it can do all this
+  blocks-md init                          an example to change
+  blocks-md mcp                           the same, as tools for an AI app
 
   -o, --out FILE     where to put it; its ending says what it is (html, pdf, png, svg)
   --theme NAME|FILE  vermilion, harbour, fern, broadsheet, phosphor, or your own CSS
@@ -41,7 +41,7 @@ async function make(markdown, out) {
   else throw new Error(`It can become .html, .pdf or .png, not "${ends || out}".`);
   console.log(out);
 }
-const known = (id) => library()[id] ?? (() => { throw new Error(`There is no block "${id}". See them all with: blocksui list`); })();
+const known = (id) => library()[id] ?? (() => { throw new Error(`There is no block "${id}". See them all with: blocks-md list`); })();
 
 const DO = {
   list() { for (const text of Object.values(library())) { const { head, inputs } = open(text); console.log(`${head.id.padEnd(28)} ${head.title}${inputs.length ? `  (${inputs.map((i) => i.name).join(", ")})` : ""}`); } },
@@ -62,7 +62,7 @@ const DO = {
   },
   prose() { for (const f of more) { const { score, found } = prose(input(f)); for (const x of found) console.log(`${f}:${x.line}  ${x.what}: "${x.text}"  ${x.say}`); console.log(`${f}: ${found.length} found, ${score} for every hundred words.${score < 0.4 ? " Reads like a person." : ""}`); } },
   prompt() { const f = flags.blocks ? "blocks.md" : flags.small ? "small.md" : "full.md"; process.stdout.write(fs.readFileSync(path.join(import.meta.dirname, "..", "prompts", f), "utf8")); },
-  init() { const to = "blocksui-example.md"; if (fs.existsSync(to)) throw new Error(`${to} is here already.`); fs.copyFileSync(path.join(import.meta.dirname, "..", "examples", "report.md"), to); console.log(`${to}\nChange it, then: npx --allow-git=all github:bhavyam2468/blocksui ${to}`); },
+  init() { const to = "blocks-md-example.md"; if (fs.existsSync(to)) throw new Error(`${to} is here already.`); fs.copyFileSync(path.join(import.meta.dirname, "..", "examples", "report.md"), to); console.log(`${to}\nChange it, then: npx blocks-md ${to}`); },
   async mcp() { await (await import("../src/mcp.mjs")).serve(); },
 };
 try {

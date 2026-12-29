@@ -7,16 +7,16 @@ Everything here is a start, not a product. "Runs today" means the command or the
 **The weather on your desk.** One line in a timer, and a picture that's always fresh. Use it as a wallpaper corner, on an old tablet or on an e-paper frame.
 
 ```bash
-npx --allow-git=all github:bhavyam2468/blocksui svg city-weather-card city=Tokyo --live -o weather.svg
+npx blocks-md svg city-weather-card city=Tokyo --live -o weather.svg
 ```
 
 **A report that writes itself on Monday.** Any script that can print Markdown can print a PDF.
 
 ```python
-import blocksui
+import blocksmd
 
 rows = [("Mon", 12), ("Tue", 19), ("Wed", 9)]
-blocksui.save(f"""
+blocksmd.save(f"""
 # Last week
 
 ```python chart: Orders
@@ -31,15 +31,15 @@ Best day: {max(rows, key=lambda r: r[1])[0]}.
 
 **Homework with sliders.** Write the sheet in Markdown, hand out one HTML file. It works offline and on a phone.
 
-**Slides for one point.** `blocksui point.md --dark -o point.png` and it's a picture for any deck.
+**Slides for one point.** `blocks-md point.md --dark -o point.png` and it's a picture for any deck.
 
 **A currency card, a pollen card, an "is it a good night for stars" card.** Copy [city-weather-card](library/weather/city-weather-card.md), change the address under `## data`, put one real answer under `## sample`.
 
 ## Yours to build
 
-**A widget on a phone.** On iOS, Scriptable can load an SVG through a web view and show it as an image. On Android, a small app can fetch the same SVG and set it in a RemoteViews widget. Draw it on a server or a Raspberry Pi with `blocksui svg`, or go further and write a native renderer: an element only gives back lines, paths, rectangles, dots and text, so there are five things to draw.
+**A widget on a phone.** On iOS, Scriptable can load an SVG through a web view and show it as an image. On Android, a small app can fetch the same SVG and set it in a RemoteViews widget. Draw it on a server or a Raspberry Pi with `blocks-md svg`, or go further and write a native renderer: an element only gives back lines, paths, rectangles, dots and text, so there are five things to draw.
 
-**A bot that answers with pictures.** Discord, Slack and Telegram take PNGs. `blocksui answer.md -o answer.png` is the whole middle part.
+**A bot that answers with pictures.** Discord, Slack and Telegram take PNGs. `blocks-md answer.md -o answer.png` is the whole middle part.
 
 **A physics lab for one classroom.** Twenty live blocks, a shared page, and the values everyone chose saved through `onset`.
 

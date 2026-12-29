@@ -1,4 +1,4 @@
-# Write live blocks for BlocksUI
+# Write live blocks for blocks.md
 
 WHAT TO MAKE: (write a subject here, such as "electric circuits" or "sorting and graphs". Left empty, choose fields yourself that the library below has little of)
 HOW MANY: 8
@@ -7,7 +7,7 @@ You are writing for a library. Read all of this, then answer with blocks and not
 
 ## What this is for
 
-BlocksUI puts pictures you can use into plain Markdown, for reports and for the answers of AI models. When seeing something helps more than reading about it, there's a **block** in the middle of the text: a chart, a circuit, a drawing, something to set and watch.
+blocks.md puts pictures you can use into plain Markdown, for reports and for the answers of AI models. When seeing something helps more than reading about it, there's a **block** in the middle of the text: a chart, a circuit, a drawing, something to set and watch.
 
 There are two sorts.
 
